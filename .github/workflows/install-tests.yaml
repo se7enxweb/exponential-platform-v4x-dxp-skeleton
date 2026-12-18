@@ -77,11 +77,13 @@ jobs:
                   docker run -d --name exponential-db -p 3306:3306 \
                       -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=exponential mariadb:11.4 \
                       --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_520_ci
-                  for i in $(seq 1 60); do
-                      docker exec exponential-db mariadb-admin ping -uroot -proot --silent && break
+                  # The image first runs a temporary server without networking to set the
+                  # root password; only the final server answers over TCP with it.
+                  for i in $(seq 1 90); do
+                      docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT 1' >/dev/null 2>&1 && break
                       sleep 2
                   done
-                  docker exec exponential-db mariadb -uroot -proot -e 'SELECT VERSION()'
+                  docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
 
             - name: Create the project (composer create-project)
               run: |
