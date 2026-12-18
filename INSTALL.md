@@ -46,7 +46,7 @@
 
 ### PHP
 
-- **PHP 8.0–8.5** (PHP 8.3 or 8.5 strongly recommended)
+- **PHP 8.0–8.6** (PHP 8.2 or later strongly recommended)
 - Required extensions: `gd` or `imagick`, `curl`, `json`, `pdo_mysql` or `pdo_pgsql` or `pdo_sqlite`, `xsl`, `xml`, `intl`, `mbstring`, `opcache`, `ctype`, `iconv`
 - For SQLite: `pdo_sqlite` + `sqlite3` PHP extensions
 - `memory_limit` ≥ 256M
