@@ -1,6 +1,6 @@
 # Exponential Platform v4.6.x DXP (Stable; Platform v4; Open Source; Starter Skeleton)
 
-[![PHP](https://img.shields.io/badge/PHP-8.0%20→%208.5-8892BF?logo=php&logoColor=white)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.0%20→%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-5.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![Platform](https://img.shields.io/badge/Platform-4.6%20OSS-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
@@ -48,7 +48,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 The platform is under active maintenance and targeted improvement. The **4.6.x (Platform v4)** release line is the current stable version series of the Platform v4 Distribution. This is a standard single-kernel release running Exponential Platform v4 OSS on Symfony 5.4 LTS with full PHP 8.x support. Ongoing work focuses on:
 
-- Continued PHP 8.x compatibility (8.2, 8.3, 8.4, 8.5 tested and supported)
+- Continued PHP compatibility: every pull request installs a project on PHP 8.0, 8.4, 8.5 and 8.6 (SQLite and MariaDB) and checks the front page and the admin login
 - Exponential Platform v4 kernel patches for PHP 8.x runtime compatibility
 - Symfony 5.4 LTS alignment and dependency upgrades
 - Dependency upgrades across Composer and Yarn package ecosystems
@@ -97,7 +97,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 | Layer | Technology |
 |---|---|
-| **Language** | PHP 8.0 → 8.5 |
+| **Language** | PHP 8.0 → 8.6 |
 | **Framework** | Symfony 5.4 LTS |
 | **CMS Core** | Exponential Platform v4 OSS |
 | **ORM** | Doctrine ORM 2.x |
@@ -115,7 +115,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 ## Requirements
 
-- PHP 8.0+ (8.2, 8.3, or 8.5 recommended)
+- PHP 8.0 to 8.6 (8.2 or later recommended)
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.x (dev/testing)
 - Composer 2.x
