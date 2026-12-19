@@ -2,7 +2,7 @@ name: Install tests
 
 # Creates a project from this skeleton the way the README does
 # (composer create-project), installs it with the project's own install
-# command on SQLite and on MariaDB, serves it with PHP's built-in server and
+# command on SQLite, MariaDB and PostgreSQL, serves it with PHP's built-in server and
 # checks that the front page and the admin login page answer HTTP 200 and
 # that the administrator can sign in (Chromium). Runs on every supported PHP version;
 # no job is allowed to fail.
@@ -36,7 +36,7 @@ jobs:
             fail-fast: false
             matrix:
                 php: ['8.0', '8.4', '8.5', '8.6']
-                database: [sqlite, mariadb]
+                database: [sqlite, mariadb, postgresql]
         steps:
             - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
               with:
@@ -54,7 +54,7 @@ jobs:
               with:
                   php-version: ${{ matrix.php }}
                   coverage: none
-                  extensions: gd, intl, xsl, pdo_sqlite, sqlite3, pdo_mysql, curl, mbstring, zip, sodium
+                  extensions: gd, intl, xsl, pdo_sqlite, sqlite3, pdo_mysql, pdo_pgsql, pgsql, curl, mbstring, zip, sodium
                   ini-values: memory_limit=-1
                   tools: composer:v2
 
@@ -85,6 +85,17 @@ jobs:
                   done
                   docker exec exponential-db mariadb -h127.0.0.1 -uroot -proot -e 'SELECT VERSION()'
 
+            - name: Start PostgreSQL
+              if: matrix.database == 'postgresql'
+              run: |
+                  docker run -d --name exponential-db -p 5432:5432 -e POSTGRES_USER=exponential \
+                      -e POSTGRES_PASSWORD=exponential -e POSTGRES_DB=exponential postgres:17
+                  for i in $(seq 1 60); do
+                      docker exec exponential-db psql -h127.0.0.1 -Uexponential -c 'SELECT 1' exponential >/dev/null 2>&1 && break
+                      sleep 2
+                  done
+                  docker exec exponential-db psql -h127.0.0.1 -Uexponential -tc 'SELECT version()' exponential
+
             - name: Create the project (composer create-project)
               run: |
                   name=$(jq -r .name package/composer.json)
@@ -104,6 +115,8 @@ jobs:
               run: |
                   if [ "$DATABASE" = mariadb ]; then
                       url='mysql://root:root@127.0.0.1:3306/exponential?serverVersion=mariadb-11.4.0&charset=utf8mb4'
+                  elif [ "$DATABASE" = postgresql ]; then
+                      url='postgresql://exponential:exponential@127.0.0.1:5432/exponential?serverVersion=17&charset=utf8'
                   else
                       url='sqlite:///%kernel.project_dir%/var/data_%kernel.environment%.db'
                   fi
