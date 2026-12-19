@@ -36,8 +36,9 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # The supported range is PHP 7.4 to 8.7 (tested to 8.6): every database on 7.4, 8.0, 8.4, 8.5 and 8.6.
-                php: ['7.4', '8.0', '8.4', '8.5', '8.6']
+                # Composer allows PHP 7.4 to 8.7; installs are tested from PHP 8.0 (on 7.4 the dependencies resolve only to
+                # releases blocked by security advisories): every database on 8.0, 8.4, 8.5 and 8.6.
+                php: ['8.0', '8.4', '8.5', '8.6']
                 database: [sqlite, mariadb, postgresql]
                 # PHP 8.1 to 8.3 on SQLite only.
                 include:
