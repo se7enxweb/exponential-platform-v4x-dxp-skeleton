@@ -1,6 +1,6 @@
 # Exponential Platform v4.6.x DXP (Stable; Platform v4; Open Source; Starter Skeleton)
 
-[![PHP](https://img.shields.io/badge/PHP-8.0%20→%208.6-8892BF?logo=php&logoColor=white)](https://php.net)
+[![PHP](https://img.shields.io/badge/PHP-8.0%20→%208.7-8892BF?logo=php&logoColor=white)](https://php.net)
 [![Symfony](https://img.shields.io/badge/Symfony-5.4%20LTS-000000?logo=symfony&logoColor=white)](https://symfony.com)
 [![Platform](https://img.shields.io/badge/Platform-4.6%20OSS-orange)](https://github.com/se7enxweb)
 [![License: GPL v2 (or any later version)](https://img.shields.io/badge/License-GPL%20v2%20(or%20any%20later%20version)-blue.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
@@ -44,9 +44,9 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Maintained line: Exponential Platform DXP 4.6 (Platform v4 OSS) on Symfony 5.4 LTS with PHP 8.0 to 8.6.** Projects created from this skeleton require `se7enxweb/exponential-platform-dxp` 4.6.x; skeleton releases of this line are numbered 1.0.0.x.
+**Maintained line: Exponential Platform DXP 4.6 (Platform v4 OSS) on Symfony 5.4 LTS with PHP 8.0 to 8.7 (tested to 8.6).** Projects created from this skeleton require `se7enxweb/exponential-platform-dxp` 4.6.x; skeleton releases of this line are numbered 1.0.0.x.
 
-**What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite and on MariaDB with PHP 8.0, 8.4, 8.5 and 8.6, serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail. Every pushed tag also runs the browser tests on SQLite.
+**What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite, MariaDB and PostgreSQL 17 with PHP 8.0, 8.4, 8.5 and 8.6 (and on SQLite with PHP 8.1, 8.2 and 8.3), serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail, except one more job on the PHP 8.7 nightly build, which is not released yet. Every pushed tag also runs the browser tests on SQLite.
 
 Active work on this line:
 
@@ -57,8 +57,8 @@ Active work on this line:
 
 Other lines of Exponential Platform DXP are in [exponential-platform-dxp-skeleton](https://github.com/se7enxweb/exponential-platform-dxp-skeleton):
 
-- [`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x): Exponential Platform DXP v3.0 (skeleton 3.0.0.x), 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. Current line.
-- [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x): Exponential Platform DXP 5 (skeleton 2.0.0.x), Symfony 7.4 LTS, PHP 8.3 to 8.6. Maintained.
+- [`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x): Exponential Platform DXP v3.0 (skeleton 3.0.0.x), 7x Synergy 8.2 (Symfony 8), PHP 8.4 to 8.7 (tested to 8.6). Current line.
+- [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x): Exponential Platform DXP 5 (skeleton 2.0.0.x), 7x Synergy 7.4 (Symfony 7.4 LTS), PHP 8.3 to 8.7 (tested to 8.6). Maintained.
 - [exponential-platform-dxp-starter](https://github.com/se7enxweb/exponential-platform-dxp-starter): the ready-to-run built copy of a project, [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) for DXP v3.0 and [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) for DXP 5.
 
 ---
@@ -103,7 +103,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 | Layer | Technology |
 |---|---|
-| **Language** | PHP 8.0 → 8.6 |
+| **Language** | PHP 8.0 → 8.7 (tested to 8.6) |
 | **Framework** | Symfony 5.4 LTS |
 | **CMS Core** | Exponential Platform v4 OSS |
 | **ORM** | Doctrine ORM 2.x |
@@ -121,7 +121,7 @@ Exponential Platform DXP is database, platform and browser independent. Because 
 
 ## Requirements
 
-- PHP 8.0 to 8.6 (8.2 or later recommended)
+- PHP 8.0 to 8.7, tested to 8.6 (8.2 or later recommended)
 - A web server: Apache 2.4 or Nginx 1.18+
 - A database server: MySQL 8.0+, MariaDB 10.3+, PostgreSQL 14+, or SQLite 3.x (dev/testing)
 - Composer 2.x
