@@ -44,16 +44,22 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Exponential Platform DXP has made it beyond its end of life in 2021 and survived. Current releases are primarily aimed at easing the requirements to support current versions of the PHP language like PHP 8.2, 8.3, 8.4, 8.5, 8.6 and beyond.**
+**Maintained line: Exponential Platform DXP 4.6 (Platform v4 OSS) on Symfony 5.4 LTS with PHP 8.0 to 8.6.** Projects created from this skeleton require `se7enxweb/exponential-platform-dxp` 4.6.x; skeleton releases of this line are numbered 1.0.0.x.
 
-The platform is under active maintenance and targeted improvement. The **4.6.x (Platform v4)** release line is the current stable version series of the Platform v4 Distribution. This is a standard single-kernel release running Exponential Platform v4 OSS on Symfony 5.4 LTS with full PHP 8.x support. Ongoing work focuses on:
+**What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite and on MariaDB with PHP 8.0, 8.4, 8.5 and 8.6, serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail. Every pushed tag also runs the browser tests on SQLite.
 
-- Continued PHP compatibility: every pull request installs a project on PHP 8.0, 8.4, 8.5 and 8.6 (SQLite and MariaDB) and checks the front page and the admin login
-- Exponential Platform v4 kernel patches for PHP 8.x runtime compatibility
-- Symfony 5.4 LTS alignment and dependency upgrades
-- Dependency upgrades across Composer and Yarn package ecosystems
-- Security patches and vulnerability triage
-- Documentation and developer experience improvements
+Active work on this line:
+
+- Security fixes through the se7enxweb package forks (JWT 4.3.1, Twig 3.11.5 and 3.19.2), with every advisory that does not reach a project recorded and explained
+- PHP 8.x compatibility of the Platform v4 kernel and its bundles, proven on the lowest and the newest PHP versions
+- Symfony 5.4 LTS alignment and Composer and Yarn dependency updates
+- Documentation and developer experience
+
+Other lines of Exponential Platform DXP are in [exponential-platform-dxp-skeleton](https://github.com/se7enxweb/exponential-platform-dxp-skeleton):
+
+- [`6.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/6.x): Exponential Platform DXP v3.0 (skeleton 3.0.0.x), 7x Synergy 8 (Symfony 8), PHP 8.4 to 8.7. Current line.
+- [`5.x`](https://github.com/se7enxweb/exponential-platform-dxp-skeleton/tree/5.x): Exponential Platform DXP 5 (skeleton 2.0.0.x), Symfony 7.4 LTS, PHP 8.3 to 8.6. Maintained.
+- [exponential-platform-dxp-starter](https://github.com/se7enxweb/exponential-platform-dxp-starter): the ready-to-run built copy of a project, [`2.x`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/2.x) for DXP v3.0 and [`main`](https://github.com/se7enxweb/exponential-platform-dxp-starter/tree/main) for DXP 5.
 
 ---
 
