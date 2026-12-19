@@ -2,7 +2,7 @@
     "name": "se7enxweb/exponential-platform-v4x-dxp-skeleton",
     "type": "project",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A project skeleton for installing 7x Exponential Platform v4.6.x DXP (Open Source) on 7x Synergy 5.4 (Symfony 5.4 LTS; PHP 8.0 to 8.7)",
+    "description": "A project skeleton for installing 7x Exponential Platform v4.6.x DXP (Open Source) on PHP 8.0 to 8.7",
     "require": {
         "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6 || ^8.7",
         "ext-ctype": "*",
@@ -20,8 +20,7 @@
         "symfony/runtime": "^5.3",
         "se7enxweb/twig": "~3.11.5 || ~3.19.2",
         "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
-        "se7enxweb/jwt": "~4.3.1",
-        "se7enxweb/synergy": "~5.4.60"
+        "se7enxweb/jwt": "~4.3.1"
     },
     "require-dev": {
         "symfony/debug-bundle": "^5.3",
