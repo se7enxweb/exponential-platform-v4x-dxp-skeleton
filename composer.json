@@ -2,9 +2,9 @@
     "name": "se7enxweb/exponential-platform-v4x-dxp-skeleton",
     "type": "project",
     "license": "(GPL-2.0-or-later or proprietary)",
-    "description": "A project skeleton for installing 7x Exponential Platform v4.6.x DXP (Open Source) on PHP 8.0 to 8.6",
+    "description": "A project skeleton for installing 7x Exponential Platform v4.6.x DXP (Open Source) on PHP 7.4 to 8.7",
     "require": {
-        "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5",
+        "php": "^7.4 || ^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4 || ^8.5 || ^8.6 || ^8.7",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "ext-gd": "*",
@@ -123,8 +123,8 @@
     },
     "scripts": {
         "auto-scripts": {
-            "cache:clear": "symfony-cmd",
-            "assets:install --symlink --relative %PUBLIC_DIR%": "symfony-cmd"
+            "bin/console cache:clear": "php-script",
+            "bin/console assets:install --symlink --relative %PUBLIC_DIR%": "php-script"
         },
         "post-install-cmd": [
             "@auto-scripts"
@@ -134,7 +134,6 @@
         ]
     },
     "conflict": {
-        "symfony/symfony": "*",
         "webonyx/graphql-php": "<14.11.11 || >=15.0 <15.32.3"
     },
     "minimum-stability": "dev",
