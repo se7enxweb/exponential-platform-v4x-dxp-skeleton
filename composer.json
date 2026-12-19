@@ -19,9 +19,9 @@
         "symfony/flex": "^1.21 || ^2",
         "symfony/runtime": "^5.3",
         "se7enxweb/twig": "~3.11.5 || ~3.19.2",
-        "se7enxweb/exponential-platform-dxp-php-floor": "^1.0",
+        "se7enxweb/exponential-platform-dxp-php-floor": "^1.0.1",
         "se7enxweb/jwt": "~4.3.1",
-        "se7enxweb/synergy": "~5.4.60"
+        "se7enxweb/synergy": "~5.4.61"
     },
     "require-dev": {
         "symfony/debug-bundle": "^5.3",
