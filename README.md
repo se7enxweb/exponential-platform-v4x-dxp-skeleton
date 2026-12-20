@@ -7,7 +7,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/se7enxweb/exponential-platform-v4x-dxp-skeleton)](https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton/issues)
 [![GitHub stars](https://img.shields.io/github/stars/se7enxweb/exponential-platform-v4x-dxp-skeleton?style=social)](https://github.com/se7enxweb/exponential-platform-v4x-dxp-skeleton)
 
-> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **7x Synergy 5.4** (`se7enxweb/synergy` ~5.4.60, a drop-in for Symfony 5.4 LTS under the same `Symfony\` namespaces) with PHP 7.4 to 8.7 (tested to 8.6). This is the **DXP skeleton** — the standard, single-kernel Exponential Platform v4 project template.
+> **Exponential Platform DXP** is an open-source Digital Experience Platform (DXP/CMS) built on **7x Synergy 5.4** (`se7enxweb/synergy` ~5.4.61, a drop-in for Symfony 5.4 LTS under the same `Symfony\` namespaces) with PHP 7.4 to 8.7 (tested to 8.6). This is the **DXP skeleton** — the standard, single-kernel Exponential Platform v4 project template.
 
 This is a website skeleton for Exponential Platform DXP (Stable; Open Source).
 
@@ -44,7 +44,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 ## Exponential Platform DXP Project Status
 
-**Maintained line: Exponential Platform DXP 4.6 (Platform v4 OSS) on 7x Synergy 5.4 (Symfony 5.4 LTS) with PHP 7.4 to 8.7 (tested to 8.6).** The skeleton requires `se7enxweb/synergy` ~5.4.60, which replaces the `symfony/*` packages. Projects created from this skeleton require `se7enxweb/exponential-platform-dxp` 4.6.x; skeleton releases of this line are numbered 1.0.0.x.
+**Maintained line: Exponential Platform DXP 4.6 (Platform v4 OSS) on 7x Synergy 5.4 (Symfony 5.4 LTS) with PHP 7.4 to 8.7 (tested to 8.6).** The skeleton requires `se7enxweb/synergy` ~5.4.61, which replaces the `symfony/*` packages. Projects created from this skeleton require `se7enxweb/exponential-platform-dxp` ^4.6.33.1 (the released 4.6 metapackage); skeleton releases of this line are numbered 1.0.0.x.
 
 **What every pull request proves:** the install tests create a project from this branch with `composer create-project`, install it with the project's install command on SQLite, MariaDB and PostgreSQL 17 with PHP 7.4, 8.0, 8.4, 8.5 and 8.6 (and on SQLite with PHP 8.1, 8.2 and 8.3), serve it with PHP's built-in server, check that the front page and the admin login answer HTTP 200, and sign in as the administrator in Chromium. No job is allowed to fail, except one more job on the PHP 8.7 nightly build, which is not released yet. Every pushed tag also runs the browser tests on SQLite.
 
