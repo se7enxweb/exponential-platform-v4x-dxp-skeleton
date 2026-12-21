@@ -50,7 +50,7 @@ This is an independent, 7x + community-driven continuation of the platform. The 
 
 Active work on this line:
 
-- Security fixes through the se7enxweb package forks (JWT 4.3.1, Twig 3.11.5 and 3.19.2), with every advisory that does not reach a project recorded and explained
+- Security fixes through the se7enxweb package forks (JWT 4.3.1, Twig 3.11.7 and 3.19.4), with every advisory that does not reach a project recorded and explained
 - PHP 8.x compatibility of the Platform v4 kernel and its bundles, proven on the lowest and the newest PHP versions
 - 7x Synergy 5.4 (Symfony 5.4 LTS) updates and Composer and Yarn dependency updates
 - Documentation and developer experience
