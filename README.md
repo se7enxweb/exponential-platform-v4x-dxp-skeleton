@@ -177,7 +177,7 @@ yarn install && yarn build
 
 # 6. Build Admin UI assets
 php bin/console assets:install --symlink --relative public
-yarn ibexa:build
+yarn encore production --config-name ibexa
 
 # 7. Generate JWT keypair
 php bin/console lexik:jwt:generate-keypair
@@ -338,9 +338,9 @@ yarn install            # install / update Node dependencies
 yarn dev                # build all assets with source maps — dev mode
 yarn build              # build all assets minified for production
 yarn watch              # watch mode — auto-rebuild site assets on change
-yarn ibexa:dev          # build Platform v4 Admin UI assets — dev mode
-yarn ibexa:watch        # watch mode — auto-rebuild Admin UI assets on change
-yarn ibexa:build        # build Platform v4 Admin UI assets — production
+yarn encore dev --config-name ibexa  # build only the Admin UI assets, dev mode
+yarn encore dev --watch --config-name ibexa  # watch only the Admin UI assets
+yarn encore production --config-name ibexa  # build only the Admin UI assets, production
 ```
 
 ---
