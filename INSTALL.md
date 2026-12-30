@@ -301,7 +301,7 @@ yarn dev
 
 ```bash
 php bin/console assets:install --symlink --relative public
-yarn ibexa:build
+yarn encore production --config-name ibexa
 ```
 
 #### Step 7 — Generate JWT keypair
@@ -651,6 +651,8 @@ corepack enable
 yarn install
 ```
 
+The commands of this section build the site and the administration together. Section 9 builds the administration alone.
+
 ### Build for development (with source maps)
 
 ```bash
@@ -682,19 +684,19 @@ php bin/console assets:install --symlink --relative public
 ### Build Admin UI assets — production
 
 ```bash
-yarn ibexa:build
+yarn encore production --config-name ibexa
 ```
 
 ### Build Admin UI assets — development
 
 ```bash
-yarn ibexa:dev
+yarn encore dev --config-name ibexa
 ```
 
 ### Watch mode
 
 ```bash
-yarn ibexa:watch
+yarn encore dev --watch --config-name ibexa
 ```
 
 ### Dump JS translation assets
@@ -707,10 +709,10 @@ php bin/console bazinga:js-translation:dump public/assets --merge-domains
 
 | Changed | Rebuild needed |
 |---|---|
-| `composer update` pulled a new `se7enxweb/admin-ui` version | Yes — `yarn ibexa:build` |
-| Any bundle's `Resources/public/` JS or SCSS | Yes — `yarn ibexa:build` |
-| `webpack.config.js` or `ibexa.webpack.config.manager.js` | Yes — `yarn ibexa:build` |
-| Admin richtext editor configuration | Yes — `yarn ibexa:build` |
+| `composer update` pulled a new `se7enxweb/admin-ui` version | Yes — `yarn encore production --config-name ibexa` |
+| Any bundle's `Resources/public/` JS or SCSS | Yes — `yarn encore production --config-name ibexa` |
+| `webpack.config.js` or `ibexa.webpack.config.manager.js` | Yes — `yarn encore production --config-name ibexa` |
+| Admin richtext editor configuration | Yes — `yarn encore production --config-name ibexa` |
 | Translation strings changed | Yes — dump translations |
 
 ---
@@ -894,7 +896,7 @@ php bin/console doctrine:migration:migrate --allow-no-migration --env=prod
 php bin/console assets:install --symlink --relative public --env=prod
 
 # 5. Rebuild Platform v4 Admin UI assets (if admin-ui bundle updated)
-source ~/.nvm/nvm.sh && nvm use 20 && yarn ibexa:build
+source ~/.nvm/nvm.sh && nvm use 20 && yarn encore production --config-name ibexa
 
 # 6. Rebuild frontend site assets (if theme/JS/CSS changed)
 yarn build
@@ -1019,14 +1021,14 @@ php bin/console cache:clear
 ```bash
 php bin/console assets:install --symlink --relative public
 yarn dev
-yarn ibexa:build
+yarn encore production --config-name ibexa
 ```
 
-### `yarn ibexa:build` fails with "Module not found"
+### `yarn encore production --config-name ibexa` fails with "Module not found"
 
 ```bash
 php bin/console assets:install --symlink --relative public
-yarn ibexa:build
+yarn encore production --config-name ibexa
 ```
 
 ### Cache not clearing / stale content
@@ -1748,11 +1750,11 @@ corepack enable                        # activates yarn 1.22.x
 yarn install                           # install / sync all Node dependencies
 yarn upgrade                           # upgrade packages within semver constraints
 yarn dev                               # build with source maps (development)
-yarn build                             # build minified (production)
+yarn build                             # build minified (production), site and Admin UI
 yarn watch                             # watch mode — auto-rebuild on source change
-yarn ibexa:dev                         # build Platform v4 Admin UI — dev mode
-yarn ibexa:build                       # build Platform v4 Admin UI — production
-yarn ibexa:watch                       # watch Admin UI assets for changes
+yarn encore dev --config-name ibexa  # build only the Admin UI, dev mode
+yarn encore production --config-name ibexa  # build only the Admin UI, production
+yarn encore dev --watch --config-name ibexa  # watch only the Admin UI assets
 ```
 
 ### 22.5 Composer Maintenance
