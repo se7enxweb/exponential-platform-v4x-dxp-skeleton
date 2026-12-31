@@ -1607,9 +1607,9 @@ DATABASE_VERSION=mariadb-10.6.0
 
 ---
 
-### 21f. Any → Oracle (export only)
+### 21f. SQL Server and Oracle
 
-Oracle XE (Express Edition) is free to use but not open-source. The recommended free/open-source path for Oracle targets is [ora2pg](https://github.com/darold/ora2pg) (GPL v3) — the industry-standard open-source Oracle-to-PostgreSQL migration tool. Full Oracle migration is outside the scope of this guide.
+Both are in preparation. Do not use them for a site yet: no released version of this line works on them.
 
 For teams moving from Oracle to MySQL/PostgreSQL the recommended approach is:
 1. Export via [ora2pg](https://github.com/darold/ora2pg) (GPL v3)
